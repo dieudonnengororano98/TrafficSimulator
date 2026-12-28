@@ -7,6 +7,9 @@ public class Vehicle {
     private double maxSpeed;
     private double position;
 
+    public Vehicle(String id, double maxSpeed) {
+    }
+
     public String getId() {
         return id;
     }
