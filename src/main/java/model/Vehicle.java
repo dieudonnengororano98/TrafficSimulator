@@ -2,12 +2,14 @@ package model;
 
 public class Vehicle {
 
-    private String id;
+    private final String id;
+    private final double maxSpeed;
     private double speed;
-    private double maxSpeed;
     private double position;
 
     public Vehicle(String id, double maxSpeed) {
+        this.id = id;
+        this.maxSpeed = maxSpeed;
     }
 
     public String getId() {
@@ -18,15 +20,23 @@ public class Vehicle {
         return speed;
     }
 
-    public void setSpeed(double speed) {
-        this.speed = speed;
+    public double getPosition() {
+        return position;
     }
 
     public void accelerate() {
-        speed += 5;
+        speed = Math.min(speed + 5, maxSpeed);
     }
 
     public void brake() {
-        speed -= 5;
+        speed = Math.max(speed - 5, 0);
+    }
+
+    public void stop() {
+        speed = 0;
+    }
+
+    public void move() {
+        position += speed;
     }
 }
