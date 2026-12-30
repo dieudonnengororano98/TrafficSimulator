@@ -3,22 +3,24 @@ package model;
 public class TrafficLight {
 
     private final String id;
+    private final double position;
     private LightState state = LightState.RED;
 
-    public TrafficLight(String id) {
+    public TrafficLight(String id, double position) {
         this.id = id;
+        this.position = position;
     }
 
     public String getId() {
         return id;
     }
 
-    public LightState getState() {
-        return state;
+    public double getPosition() {
+        return position;
     }
 
-    public boolean isRed() {
-        return state == LightState.RED;
+    public LightState getState() {
+        return state;
     }
 
     public void changeLight() {
